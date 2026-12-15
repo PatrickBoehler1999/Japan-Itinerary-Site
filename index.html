@@ -2807,12 +2807,12 @@ const SITE_CONFIG = {
     currency: { local:'JPY', home:'USD' },
     // Estimated per-person trip cost (USD), excluding shopping. See the Costs section notes for how each is built.
     estimates: {
-      patrick: { flights:1450, accommodation:807.5, food:700, transport:450, activities:455, shopping:0, nightlife:350, misc:75 },
-      jake:    { flights:1450, accommodation:807.5, food:900, transport:450, activities:390, shopping:0, nightlife:250, misc:75 },
-      steve:   { flights:1450, accommodation:807.5, food:700, transport:450, activities:305, shopping:0, nightlife:700, misc:75 },
-      conner:  { flights:1450, accommodation:807.5, food:900, transport:450, activities:305, shopping:0, nightlife:450, misc:75 },
-      boros:   { flights:1450, accommodation:807.5, food:700, transport:450, activities:335, shopping:0, nightlife:700, misc:75 },
-      silva:   { flights:1450, accommodation:807.5, food:625, transport:450, activities:355, shopping:0, nightlife:200, misc:75 },
+      patrick: { flights:1450, accommodation:807.5, food:700, transport:450, activities:480, shopping:0, nightlife:350, misc:75 },
+      jake:    { flights:1450, accommodation:807.5, food:900, transport:450, activities:415, shopping:0, nightlife:250, misc:75 },
+      steve:   { flights:1450, accommodation:807.5, food:700, transport:450, activities:330, shopping:0, nightlife:700, misc:75 },
+      conner:  { flights:1450, accommodation:807.5, food:900, transport:450, activities:330, shopping:0, nightlife:450, misc:75 },
+      boros:   { flights:1450, accommodation:807.5, food:700, transport:450, activities:360, shopping:0, nightlife:700, misc:75 },
+      silva:   { flights:1450, accommodation:807.5, food:625, transport:450, activities:380, shopping:0, nightlife:200, misc:75 },
     },
     estimateTotal(id) { const e = this.estimates[id]; return e ? Object.values(e).reduce((s, v) => s + v, 0) : 0; },
     groupEstimate()   { return Object.keys(this.estimates).reduce((s, id) => s + this.estimateTotal(id), 0); }
@@ -2951,9 +2951,9 @@ const SITE_CONFIG = {
         <div>
           <div class="alert-title">Still to Book</div>
           <div class="alert-body">
-            <b>Eorzea Cafe (Day 6)</b> — Jan 14 slots aren't released yet; keep checking. <b>Shinkansen</b> opens about a month ahead: ~Dec 16 for Day 8 and ~Dec 24 for Day 16. <b>Snoopy Museum (Day 5)</b> — buy now, 10:00 AM entry for 6.
+            <b>Shinkansen</b> opens about a month ahead: ~Dec 16 for Day 8 and ~Dec 24 for Day 16. Also open: <b>Mystery Circus</b> (Day 3, two teams), <b>Sumoland</b> (Day 6, 6 PM), <b>Karaoke Kan</b> (Day 5), <b>Butagumi</b> (Day 4) and the <b>Fuji bus</b> (Day 7).
           </div>
-          <span class="alert-date">Ghibli and Kirby Cafe sold out — Day 5 is now Snoopy Museum, Day 2 is Solamachi free time.</span>
+          <span class="alert-date">✅ Booked: Skytree · teamLab · Snoopy Museum · FF exhibition · Eorzea Cafe · Samurai &amp; Ninja Museum</span>
         </div>
       </div>
     `;
@@ -3228,7 +3228,10 @@ const ITINERARY_DATA = {
         ITIN_I('Wiggle Wiggle', ['patrick']),
         ITIN_I('Yamacho Kuro Udon', ['jake'], 'Lunch · 8 seats, split up')
       ]),
-      ITIN_A('~2:00 PM', 'Tokyo Mystery Circus, Kabukicho', 'ticket', ITIN_ALL, `Two teams of 3 in a Nine Rooms escape game (Witch\u2019s House in the Woods or Runaway Train, 2–4 per team, private). Book both teams in the same slot — starts may be a few minutes apart, so race on time. Backup: all 6 in Spooky School (no group cap listed). ~1.5–2 hrs.`),
+      ITIN_G('split', 'Team 1 vs Team 2', 'Tokyo Mystery Circus, Kabukicho · ~2:00 PM', ['jake','boros','steve','patrick','conner','silva'], [
+        ITIN_A('~2:00 PM', 'Team 1 — Nine Rooms escape game', 'ticket', ['jake','boros','steve'], `Private team of 3 (Witch\u2019s House in the Woods or Runaway Train).`),
+        ITIN_A('~2:00 PM', 'Team 2 — Nine Rooms escape game', 'ticket', ['patrick','conner','silva'], `Private team of 3, same game and slot. Starts may be a few minutes apart, so race on time. ~1.5–2 hrs.`)
+      ]),
       ITIN_A('~4:00 PM', 'One Piece Base Shop, Shinjuku Marui 4F', 'ticket', ['silva'], `Only if Silva got a same-day ticket · the time depends on the slot he gets (Mystery Circus 2–4 PM is fixed). ~10 min walk from Kabukicho · open until 8 PM · one entry per person per day.`),
       ITIN_F('Shinjuku', 'Until dinner', [
         ITIN_I('Shinjuku anime & tokusatsu shopping', ['silva']),
@@ -3278,9 +3281,9 @@ const ITINERARY_DATA = {
       ])
     ]},
 
-    { dayNumber:5, date:'January 13, 2027', city:'tokyo', title:'Good Grief, Shibuya!', theme:'Snoopy Museum & Shibuya', lastTrain:'Shibuya → Shin-Okubo on the Yamanote Line, last train ≈ 0:50 (~12 min). Karaoke Kan runs later — leave by ~0:30 or plan on taxis.', badges:[['warn','Buy Snoopy tickets']], estimatedCostPerPerson:{yen:10500,usd:70}, walking:{miles:4.5,steps:9500}, groupSplits:null, blocks:[
+    { dayNumber:5, date:'January 13, 2027', city:'tokyo', title:'Good Grief, Shibuya!', theme:'Snoopy Museum & Shibuya', lastTrain:'Shibuya → Shin-Okubo on the Yamanote Line, last train ≈ 0:50 (~12 min). Karaoke Kan runs later — leave by ~0:30 or plan on taxis.', badges:[], estimatedCostPerPerson:{yen:10500,usd:70}, walking:{miles:4.5,steps:9500}, groupSplits:null, blocks:[
       ITIN_A('~8:50 AM', 'Shin-Okubo → Minami-machida Grandberry Park', 'transit', ITIN_ALL, `Yamanote to Shibuya, then the Tokyu Den-en-toshi Line (~35 min). About an hour door to door.`),
-      ITIN_A('10:00 AM', 'Snoopy Museum Tokyo', 'ticket', ITIN_ALL, `Timed entry for 6 · ¥1,800 advance (online until 8 PM the day before) · open 10 AM–6 PM on weekdays. Special exhibition: Siblings are Wonderful.`),
+      ITIN_A('10:00 AM', 'Snoopy Museum Tokyo', 'ticket', ITIN_ALL, `✅ Booked for all 6 · 10:00 AM entry · open 10 AM–6 PM on weekdays. Special exhibition: Siblings are Wonderful.`),
       ITIN_F('Grandberry Park', '~11:30 AM–1:00 PM', [
         ITIN_S('Lunch at the Peanuts Cafe'),
         ITIN_I('Grandberry Park outlet mall')
@@ -3298,7 +3301,7 @@ const ITINERARY_DATA = {
       `Ghibli Museum tickets sold out on Dec 10, so the Snoopy Museum takes the morning. If Ghibli tickets ever come back up, the old plan was Ghibli at 10 AM via Okubo → Mitaka, then Kichijoji.`
     ], warn:true },
 
-    { dayNumber:6, date:'January 14, 2027', city:'tokyo', title:'Limit Break in Akihabara', theme:'FF40th, Akihabara & a Sumo Show', lastTrain:'Ryogoku or Asakusa → Shin-Okubo by JR / Ginza Line + Yamanote, last ≈ 0:00–0:30. Kabukicho (Jazz Bar DUG) is walkable home.', badges:[['split','Split morning'],['warn','Pick sumo show']], estimatedCostPerPerson:{yen:21000,usd:140}, walking:{miles:4.0,steps:8400}, groupSplits:true, blocks:[
+    { dayNumber:6, date:'January 14, 2027', city:'tokyo', title:'Limit Break in Akihabara', theme:'FF40th, Akihabara & Sumoland', lastTrain:'Ryogoku → Shin-Okubo: Sobu Line toward Shinjuku, ~25 min, last ≈ 0:30. Kabukicho (Jazz Bar DUG) is walkable home.', badges:[['split','Split morning']], estimatedCostPerPerson:{yen:25000,usd:167}, walking:{miles:4.0,steps:8400}, groupSplits:true, blocks:[
       ITIN_G('split', 'Exhibition group', 'Ueno', ['patrick','jake','silva','boros'], [
         ITIN_A('9:30 AM', 'FF 40th Anniversary Exhibition, Hyokeikan', 'ticket', ['patrick','jake','silva','boros'], `Tickets confirmed.`)
       ]),
@@ -3310,9 +3313,9 @@ const ITINERARY_DATA = {
           ITIN_I('Then Sendagaya → Akihabara', [], 'Direct on the Chuo-Sobu local')
         ])
       ]),
-      ITIN_A('Midday', 'Eorzea Cafe, Akihabara', 'ticket', ['patrick','jake'], `Not booked yet — Jan 14 slots aren't released; keep checking Pasela · max 4 per table.`),
+      ITIN_A('1:00 PM', 'Eorzea Cafe, Akihabara', 'ticket', ['patrick','jake'], `✅ Booked · 1:00 PM · ¥1,000 per person reservation charge (includes a drink); food extra.`),
       ITIN_A('Optional · ~12:00–3:00 PM', 'Toei Animation Museum, Oizumi', 'event', ['silva'], `Free · 11 AM–4 PM · closed Wednesdays. Ueno → Ikebukuro on the Yamanote, then the Seibu Ikebukuro Line to Oizumi-Gakuen (~50 min). Rejoin everyone in Akihabara after (~1 hr back).`),
-      ITIN_F('Akihabara', '~12:30–6:00 PM', [
+      ITIN_F('Akihabara', '~12:30–5:30 PM', [
         ITIN_S('Super Potato'),
         ITIN_I('Mandarake Complex'),
         ITIN_I('GamePanic Akihabara', ['patrick']),
@@ -3320,11 +3323,8 @@ const ITINERARY_DATA = {
         ITIN_I('HUNTERS BAR (Monster Hunter)', ['silva']),
         ITIN_I('Akihabara shopping', ['silva'])
       ]),
-      ITIN_F('Before the show, if there is time', '~5:00–6:30 PM', [
-        ITIN_I('Character Street, Tokyo Station', ['jake'], '2 stops from Akihabara'),
-        ITIN_I('Itoya, Ginza', ['jake'], 'If skipped on Day 4')
-      ]),
-      ITIN_A('~7:00 PM', 'Sumo dinner show', 'event', ITIN_ALL, `Venue TBD — Yokozuna Tonkatsu Dosukoi Tanaka (Ryogoku, evening show with the audience challenge ~7:50) or Asakusa Sumo Club. Retired wrestlers, chanko nabe dinner, and a few volunteers get in the ring. ~¥9,500–16,000 incl. dinner. Both are a short ride from Akihabara.`),
+      ITIN_A('~5:30 PM', 'Akihabara → Ryogoku', 'transit', ITIN_ALL, `Sobu Line, 2 stops (~5 min), then a 3 min walk from Ryogoku Station.`),
+      ITIN_A('6:00 PM', 'Sumoland Tokyo Ryogoku', 'event', ITIN_ALL, `Sumo show by former pro wrestlers, chicken hot pot dinner and mochi pounding · ~1.5–2 hrs · ~¥16,000 per person. 1F Takashima Ryogoku Mansion, 4-32-19 Ryogoku. A few audience members get to challenge a wrestler.`),
       ITIN_F('After the show', '', [
         ITIN_I('Jazz Bar DUG, Shinjuku', ['conner'], 'Walkable home')
       ])
@@ -3417,11 +3417,11 @@ const ITINERARY_DATA = {
           ITIN_I('Teramachi arcade', [], 'Meet everyone at Nishiki ~2:45')
         ])
       ]),
-      ITIN_F('Nishiki / Teramachi', '2:45–4:00 PM · everyone · Tozai Line Nijojo-mae → Karasuma Oike, or a ~10 min taxi', [
+      ITIN_F('Nishiki / Teramachi', '2:45–4:15 PM · everyone · Tozai Line Nijojo-mae → Karasuma Oike, or a ~10 min taxi', [
         ITIN_S('Nishiki Market', ['jake','conner'], 'Stalls close ~5–6 PM — go while they are open'),
         ITIN_I('Nishiki Tenmangu Shrine')
       ]),
-      ITIN_A('~4:15 PM', 'Samurai & Ninja Museum', 'ticket', ITIN_ALL, `Book a timed slot for 6 · ~5 min walk from Nishiki · open until 6:30 PM.`),
+      ITIN_A('4:30 PM', 'Samurai & Ninja Museum', 'ticket', ITIN_ALL, `✅ Booked for all 6 · 4:30 PM · ~5 min walk from Nishiki · English-guided tour, shuriken throwing and armor photos (~1 hr).`),
       ITIN_A('Dinner', 'Downtown group dinner', 'meal', [], `Venue TBD · two taxis home.`),
       ITIN_F('Downtown night', '', [
         ITIN_I('Bungalow craft beer', ['steve','boros'], 'If not done Day 8')
@@ -3561,9 +3561,9 @@ const TRIP_DATA = {
     // ── TOKYO — Patrick (19) ──
     {id:'wiggle-wiggle',person:'patrick',city:'tokyo',category:'shopping',type:'Character Goods Store',name:'Wiggle Wiggle',address:'Harajuku (Jingumae), Shibuya, Tokyo',status:'researching',priority:'pending',estimatedCost:2500,estimatedDuration:'45 mins',bookingRequired:false,dayAssigned:3,groupActivity:false,description:`Korean character goods and lifestyle brand with a Tokyo flagship. Think pastel stationery, plushes, mugs, bags and home accessories built around their original characters. Very Harajuku in aesthetic.`,mapsQuery:'Wiggle Wiggle Harajuku Tokyo',notes:`In Harajuku (Jingumae), not Shibuya — fits the Day 3 Harajuku block.`,url:null},
     {id:'golden-gai',person:['patrick','jake'],city:'tokyo',category:'bar',type:'Bar District',name:'Golden Gai',address:'Kabukicho 1-chome, Shinjuku, Tokyo',status:'confirmed',priority:'pending',estimatedCost:3000,estimatedDuration:'3–4 hours',bookingRequired:false,dayAssigned:3,groupActivity:true,description:`A labyrinth of roughly 200 tiny bars packed into six narrow alleyways in Shinjuku. Most fit 6–8 people max, each with its own theme and regular crowd. Cover charge ¥500–1,000 is normal. One of Tokyo's most iconic night experiences.`,mapsQuery:'Golden Gai Shinjuku Tokyo',notes:`Bars seat 6–8; some are regulars-only, so look for tourist-welcome signs. Best after 9 PM.`,url:null},
-    {id:'eorzea-cafe-akihabara',person:'patrick',city:'tokyo',category:'cafe',type:'Themed Cafe',name:'Eorzea Cafe (Akihabara)',address:'4F HEY!, 1-11-5 Sotokanda, Chiyoda, Tokyo',status:'researching',priority:'pending',estimatedCost:2000,estimatedDuration:'90 mins',bookingRequired:true,dayAssigned:6,groupActivity:false,description:`Official Final Fantasy XIV cafe run by Square Enix. FFXIV-themed food and drinks, character merchandise, themed interiors. 90-minute timed seating. Reservation required and fills up months out.`,mapsQuery:'Eorzea Cafe Akihabara Tokyo',notes:`Day 6 midday — Jan 14 slots weren't released on Dec 10, so keep checking the Pasela site (Japanese only). Max 4 per table.`,url:'https://www.pasela.co.jp/paselabo_shop/ff_eorzea/'},
+    {id:'eorzea-cafe-akihabara',person:'patrick',city:'tokyo',category:'cafe',type:'Themed Cafe',name:'Eorzea Cafe (Akihabara)',address:'4F HEY!, 1-11-5 Sotokanda, Chiyoda, Tokyo',status:'booked',priority:'pending',estimatedCost:2000,estimatedDuration:'90 mins',bookingRequired:true,dayAssigned:6,groupActivity:false,description:`Official Final Fantasy XIV cafe run by Square Enix. FFXIV-themed food and drinks, character merchandise, themed interiors. 90-minute timed seating. Reservation required and fills up months out.`,mapsQuery:'Eorzea Cafe Akihabara Tokyo',notes:`✅ Booked — Day 6 (Jan 14), 1:00 PM for Patrick & Jake. ¥1,000 per person reservation charge, which includes a drink; food is extra.`,url:'https://www.pasela.co.jp/paselabo_shop/ff_eorzea/'},
     {id:'ghibli-museum',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'museum',type:'Museum',name:'Ghibli Museum',address:'1-1-83 Shimorenjaku, Mitaka, Tokyo',status:'researching',priority:'pending',estimatedCost:1000,estimatedDuration:'2–3 hours',bookingRequired:true,dayAssigned:null,groupActivity:true,description:`Designed by Hayao Miyazaki himself, this intimate museum celebrates the art of animation. Exclusive short films, original cel displays, life-size Catbus, rooftop Robot Soldier. No photography inside. One of the most beloved experiences in all of Japan.`,mapsQuery:'Ghibli Museum Mitaka Tokyo',notes:`❌ Sold out — no tickets on Dec 10. Day 5 is now the Snoopy Museum. Lawson releases Ghibli tickets on the 10th of each month for the following month.`,url:'https://www.ghibli-museum.jp/en/'},
-    {id:'tokyo-mystery-circus',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Entertainment Complex',name:'Tokyo Mystery Circus',address:'7F–10F, 1-27-5 Kabukicho, Shinjuku, Tokyo',status:'researching',priority:'pending',estimatedCost:4000,estimatedDuration:'2–4 hours',bookingRequired:true,dayAssigned:3,groupActivity:true,description:`The world's largest escape room complex. Multiple floors of rooms ranging from beginner to expert. Strong English support. Located in Shinjuku's entertainment district.`,mapsQuery:'Tokyo Mystery Circus Kabukicho Shinjuku',notes:`Day 3 afternoon for all 6 — replaces the closed Tokyo Matrix. The old 6-person rooms have closed, so book two private 3-player teams in a Nine Rooms game (Witch\u2019s House or Runaway Train, ~¥3,700–4,300 each). Backup: Spooky School Urban Legend Investigation, no group cap listed.`,url:null},
+    {id:'tokyo-mystery-circus',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Entertainment Complex',name:'Tokyo Mystery Circus',address:'7F–10F, 1-27-5 Kabukicho, Shinjuku, Tokyo',status:'researching',priority:'pending',estimatedCost:4000,estimatedDuration:'2–4 hours',bookingRequired:true,dayAssigned:3,groupActivity:true,description:`The world's largest escape room complex. Multiple floors of rooms ranging from beginner to expert. Strong English support. Located in Shinjuku's entertainment district.`,mapsQuery:'Tokyo Mystery Circus Kabukicho Shinjuku',notes:`Day 3 ~2 PM — two private teams of 3 in a Nine Rooms game (Witch\u2019s House or Runaway Train, ~¥3,700–4,300 each): Team 1 Jake, Boros, Steve vs Team 2 Patrick, Conner, Silva. Book both teams in the same slot. Backup: Spooky School, no group cap listed.`,url:null},
     {id:'karaoke-kan-shibuya',person:'patrick',city:'tokyo',category:'entertainment',type:'Karaoke',name:'Karaoke Kan',address:'30-8 Udagawacho, Shibuya, Tokyo',status:'confirmed',priority:'pending',estimatedCost:2000,estimatedDuration:'2–3 hours',bookingRequired:true,dayAssigned:5,groupActivity:true,description:`Multi-floor karaoke chain with private rooms for groups. Famous as the actual filming location for Lost in Translation. Excellent English song library. Open until 5am.`,mapsQuery:'Karaoke Kan Shibuya Tokyo',notes:`Reserve a room for 6 — room sizes vary by branch. Drinks ordered to the room; open very late.`,url:null},
     {id:'kirby-cafe',person:['patrick','jake','steve','boros','silva'],city:'tokyo',category:'cafe',type:'Themed Cafe',name:'Kirby Cafe',address:'Tokyo Solamachi 4F, 1-1-2 Oshiage, Sumida, Tokyo',status:'researching',priority:'pending',estimatedCost:3000,estimatedDuration:'1–2 hours',bookingRequired:true,dayAssigned:null,groupActivity:false,description:`Permanent Nintendo-licensed cafe dedicated entirely to Kirby. Themed food, exclusive merchandise, illustrated walls throughout. Located inside Tokyo Skytree Town.`,mapsQuery:'Kirby Cafe Tokyo Solamachi Skytree',notes:`❌ No reservation on Dec 10. Day 2 has Solamachi free time instead — the takeout and merch counter does not need a reservation, and cancelled seats sometimes reappear on the booking site.`,url:null},
     {id:'yokohama',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'nature',type:'Day Trip',name:'Yokohama',address:'Yokohama, Kanagawa',status:'researching',priority:'pending',estimatedCost:2000,estimatedDuration:'Full day',bookingRequired:false,dayAssigned:7,groupActivity:true,description:`Japan's second-largest city, 30 min from Shibuya by train. Known for its waterfront, Japan's largest Chinatown, the Cup Noodles Museum, and Sankeien Garden. Much less crowded than Tokyo.`,mapsQuery:'Yokohama Minato Mirai waterfront',notes:`Day 7 bad-weather backup to Fuji for all 6. ~30 min from Shinjuku.`,url:null},
@@ -3584,7 +3584,7 @@ const TRIP_DATA = {
     {id:'shimokitazawa-thrifting',person:'jake',city:'tokyo',category:'shopping',type:'Vintage District',name:'Shimokitazawa Thrift & Records',address:'Shimokitazawa, Setagaya, Tokyo',status:'researching',priority:'pending',estimatedCost:3000,estimatedDuration:'2–3 hours',bookingRequired:false,dayAssigned:4,groupActivity:false,description:`Tokyo's most beloved bohemian neighborhood — dense with secondhand clothing stores, vintage record shops, indie cafes, and tiny live music venues. Disk Union has a multi-floor store here.`,mapsQuery:'Shimokitazawa vintage shopping Tokyo',notes:`Shops open 11 AM–noon, so no early start needed.`,url:null},
     {id:'gyukatsu-motomura',person:'jake',city:'tokyo',category:'food',type:'Restaurant',name:'Gyukatsu Motomura',address:'2-14-11 Dogenzaka, Shibuya, Tokyo',status:'researching',priority:'pending',estimatedCost:2000,estimatedDuration:'1 hour',bookingRequired:false,dayAssigned:5,groupActivity:false,description:`The definitive gyukatsu restaurant — beef cutlet served rare then grilled at your table on a small hot stone. The crust is crackling, the inside stays pink. Consistently one of Tokyo's most queued restaurants.`,mapsQuery:'Gyukatsu Motomura Shibuya Tokyo',notes:`20–40 min queues at peak. Go at 11 AM opening or after 2 PM; ~10 seats, so expect 2 tables.`,url:null},
     // ── TOKYO — Steve (1) ──
-    {id:'snoopy-museum',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'museum',type:'Museum',name:'Snoopy Museum',address:'3-1-4 Tsuruma, Machida, Tokyo (Minami-machida Grandberry Park)',status:'researching',priority:'pending',estimatedCost:1800,estimatedDuration:'1–2 hours',bookingRequired:true,dayAssigned:5,groupActivity:true,description:`The only permanent Snoopy Museum outside of California. Houses original Charles M. Schulz illustrations, immersive Peanuts-themed installations, a Snoopy cafe and shop.`,mapsQuery:'Snoopy Museum Tokyo Minami-machida',notes:`Day 5, 10 AM, all 6 — replaces Ghibli. Timed tickets online, ¥1,800 advance (until 8 PM the day before). Weekdays 10 AM–6 PM. ~35 min from Shibuya on the Den-en-toshi Line.`,url:null},
+    {id:'snoopy-museum',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'museum',type:'Museum',name:'Snoopy Museum',address:'3-1-4 Tsuruma, Machida, Tokyo (Minami-machida Grandberry Park)',status:'booked',priority:'pending',estimatedCost:1800,estimatedDuration:'1–2 hours',bookingRequired:true,dayAssigned:5,groupActivity:true,description:`The only permanent Snoopy Museum outside of California. Houses original Charles M. Schulz illustrations, immersive Peanuts-themed installations, a Snoopy cafe and shop.`,mapsQuery:'Snoopy Museum Tokyo Minami-machida',notes:`✅ Booked — Day 5, 10:00 AM entry for all 6. Replaces Ghibli. ~35 min from Shibuya on the Den-en-toshi Line.`,url:null},
     // ── TOKYO — Conner (1) ──
     {id:'glitch-coffee',person:'conner',city:'tokyo',category:'cafe',type:'Specialty Coffee',name:'Glitch Coffee & Roasters',address:'3-16 Kanda Nishikicho, Chiyoda, Tokyo',status:'researching',priority:'pending',estimatedCost:800,estimatedDuration:'1 hour',bookingRequired:false,dayAssigned:4,groupActivity:false,description:`One of Tokyo's most acclaimed specialty coffee roasters. Slow-bar single-origin pourover and espresso, sourced and roasted in-house. Consistently on Asia's best coffee lists.`,mapsQuery:'Glitch Coffee Roasters Jinbocho Tokyo',notes:`Quiet-only: no calls, little chatter, no photos. Small space — go off-peak. ¥700–1,200 a cup.`,url:null},
     // ── OSAKA — Patrick (5) ──
@@ -3653,7 +3653,7 @@ const TRIP_DATA = {
     // ── BATCH 2 AI SUGGESTIONS ──
 
     // KYOTO — Entertainment (0), extra cafes, food, bars for Steve/Boros nights
-    {id:'kyoto-samurai-ninja-museum',person:'ai',city:'kyoto',category:'entertainment',type:'Museum & Experience',name:'Samurai & Ninja Museum Kyoto',address:'Nakagyo, Kyoto',status:'researching',priority:'pending',estimatedCost:2000,estimatedDuration:'1–2 hours',bookingRequired:true,dayAssigned:10,groupActivity:true,description:`Interactive museum where you can wear samurai armour, handle real katana, and take a guided tour through the history of the samurai class. Ninja shuriken throwing and costume experiences available. Legitimately fun and informative — not as cheesy as it sounds. Planned as a ~4:15 PM timed slot for 6 on Day 10.`,mapsQuery:'Samurai Ninja Museum Kyoto',notes:`Book a ~4:15 PM slot for 6, after Nishiki. Open 10 AM–6:30 PM. Guided in English; some physical elements.`,url:null},
+    {id:'kyoto-samurai-ninja-museum',person:'ai',city:'kyoto',category:'entertainment',type:'Museum & Experience',name:'Samurai & Ninja Museum Kyoto',address:'Nakagyo, Kyoto',status:'booked',priority:'pending',estimatedCost:3000,estimatedDuration:'1–2 hours',bookingRequired:true,dayAssigned:10,groupActivity:true,description:`Interactive museum where you can wear samurai armour, handle real katana, and take a guided tour through the history of the samurai class. Ninja shuriken throwing and costume experiences available. Legitimately fun and informative — not as cheesy as it sounds. Booked: 4:30 PM booked slot for 6 on Day 10.`,mapsQuery:'Samurai Ninja Museum Kyoto',notes:`✅ Booked — Day 10 (Jan 18), 4:30 PM for all 6. Basic ticket via mai-ko.com: English-guided tour, ninja star throwing, samurai costume photos (~60 min).`,url:'https://mai-ko.com/tour/samurai-experience-kyoto-samurai-museum-tour-and-armor-trial/?locale=en'},
 
     {id:'kyoto-ramen-alley',person:'ai',city:'kyoto',category:'food',type:'Restaurant District',name:'Kyoto Ramen Koji',address:'Kyoto Station 10F, Shimogyo, Kyoto',status:'researching',priority:'pending',estimatedCost:1500,estimatedDuration:'1 hour',bookingRequired:false,dayAssigned:8,groupActivity:true,description:`Eight ramen shops on the 10th floor of Kyoto Station Tower, each representing a different regional style — Kyoto-style chicken broth, Sapporo miso, Hakata tonkotsu. Perfect first meal in Kyoto after arriving from Tokyo on the Shinkansen. Convenient, high quality, and covers every preference including Steve's picky palate.`,mapsQuery:'Kyoto Ramen Koji Kyoto Station',notes:`Kyoto Station 10F — the Day 8 arrival lunch.`,url:null},
 
@@ -3794,8 +3794,8 @@ const TRIP_DATA = {
     {id:'los-tacos-azules',person:'conner',city:'tokyo',category:'food',type:'Taco Restaurant',name:'Los Tacos Azules',address:'Tokyo (exact location TBD)',status:'researching',priority:'pending',estimatedCost:1800,estimatedDuration:'1 hour',bookingRequired:false,dayAssigned:null,groupActivity:false,description:`A taqueria serving proper Mexican-style street tacos in Tokyo — blue corn tortillas, slow-cooked meats, fresh salsas. Part of the small but growing wave of genuinely good Mexican food in the city. A solid change of pace from a heavy stretch of Japanese food days.`,mapsQuery:'Los Tacos Azules Tokyo',notes:`Use the Ebisu branch (~21 seats, bookable); Sangenjaya is walk-in only.`,url:null},
     {id:'shinjuku-gyoen',person:'conner',city:'tokyo',category:'nature',type:'National Garden',name:'Shinjuku Gyoen National Garden',address:'11 Naitomachi, Shinjuku, Tokyo',status:'researching',priority:'pending',estimatedCost:500,estimatedDuration:'1.5–2 hours',bookingRequired:false,dayAssigned:6,groupActivity:true,description:`One of Tokyo's largest and most beautiful parks, blending traditional Japanese, French formal, and English landscape garden styles across 144 acres. A genuinely peaceful break from the city — koi ponds, a greenhouse, and Rakuu-tei tea house inside the grounds. Even in January, the garden's structure and the greenhouse make it worth the visit.`,mapsQuery:'Shinjuku Gyoen National Garden Tokyo',notes:`¥500 entry. ⚠️ Closed Mondays — don't move it to Day 3. Opens 9 AM.`,url:null},
     {id:'round1-tokyo',person:'conner',city:'tokyo',category:'entertainment',type:'Entertainment Complex',name:'Round 1 Tokyo',address:'Round1 Ikebukuro (Sunshine 60-dori area), Toshima, Tokyo',status:'researching',priority:'pending',estimatedCost:3000,estimatedDuration:'3–5 hours',bookingRequired:false,dayAssigned:3,groupActivity:true,description:`The Tokyo branch of Japan's premier bowling and arcade entertainment chain — bowling, billiards, karaoke, darts, batting cages, and a large arcade floor under one roof. Same chain as the Osaka location already planned for later in the trip, but worth doing in Tokyo too since locations and machine selections differ by branch.`,mapsQuery:'Round 1 Tokyo',notes:`Up to 6 per bowling lane on the unlimited plan. Open very late.`,url:'https://www.round1.co.jp'},
-    {id:'sumo-wrestling-tokyo',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Sumo Tournament',name:'Sumo Wrestling',address:'Ryogoku Kokugikan, 1-3-28 Yokoami, Sumida, Tokyo',status:'researching',priority:'pending',estimatedCost:7000,estimatedDuration:'Half day',bookingRequired:true,dayAssigned:null,groupActivity:true,description:`The Grand Sumo Tournament runs Jan 10–24, 2027 at Ryogoku Kokugikan, directly overlapping the Tokyo leg of the trip. A full day of bouts builds toward the higher-ranked wrestlers in the late afternoon — genuinely one of the most unique live sporting experiences in Japan, win-or-lose theater built into centuries of ritual.`,mapsQuery:'Ryogoku Kokugikan sumo Tokyo',notes:`❌ No Hatsu Basho tickets — the international lottery closed two months before. Same-day box-office seats may exist (~¥2,200, one per person, all must be present, ~7:45 AM) but the official site has said there are none — check sumo.pia.jp in January. Alternative: a sumo dinner show with retired wrestlers in Ryogoku or Asakusa.`,url:null},
-    {id:'sumo-dinner-show',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Sumo Show',name:'Sumo dinner show',address:'Ryogoku or Asakusa (venue TBD)',status:'researching',priority:'pending',estimatedCost:12000,estimatedDuration:'2 hours',bookingRequired:true,dayAssigned:6,groupActivity:true,description:`Retired pro wrestlers demonstrate sumo, serve chanko nabe, and let a few audience members suit up and challenge them. The fun stand-in for the sold-out January tournament.`,mapsQuery:'Yokozuna Tonkatsu Dosukoi Tanaka Ryogoku',notes:`Day 6 ~7 PM, all 6 — venue still being decided: Yokozuna Tonkatsu Dosukoi Tanaka (Ryogoku, evening show) or Asakusa Sumo Club (shows 3× a day). ~¥9,500–16,000 incl. dinner. Not everyone gets to wrestle — volunteers are selected.`,url:null},
+    {id:'sumo-wrestling-tokyo',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Sumo Tournament',name:'Sumo Wrestling',address:'Ryogoku Kokugikan, 1-3-28 Yokoami, Sumida, Tokyo',status:'researching',priority:'pending',estimatedCost:7000,estimatedDuration:'Half day',bookingRequired:true,dayAssigned:null,groupActivity:true,description:`The Grand Sumo Tournament runs Jan 10–24, 2027 at Ryogoku Kokugikan, directly overlapping the Tokyo leg of the trip. A full day of bouts builds toward the higher-ranked wrestlers in the late afternoon — genuinely one of the most unique live sporting experiences in Japan, win-or-lose theater built into centuries of ritual.`,mapsQuery:'Ryogoku Kokugikan sumo Tokyo',notes:`❌ No Hatsu Basho tickets — the international lottery closed two months before. Same-day box-office seats may exist (~¥2,200, one per person, all must be present, ~7:45 AM) but the official site has said there are none — check sumo.pia.jp in January. Instead: Sumoland Tokyo Ryogoku on Day 6 at 6 PM.`,url:null},
+    {id:'sumo-dinner-show',person:['patrick','jake','steve','conner','boros','silva'],city:'tokyo',category:'entertainment',type:'Sumo Show',name:'Sumoland Tokyo Ryogoku',address:'1F Takashima Ryogoku Mansion, 4-32-19 Ryogoku, Sumida, Tokyo',status:'researching',priority:'pending',estimatedCost:16000,estimatedDuration:'2 hours',bookingRequired:true,dayAssigned:6,groupActivity:true,description:`Retired pro wrestlers demonstrate sumo, serve chanko nabe, and let a few audience members suit up and challenge them. The fun stand-in for the sold-out January tournament.`,mapsQuery:'SUMOLAND TOKYO RYOGOKU',notes:`Day 6 (Jan 14), 6:00 PM, all 6. Sumo show by former pro wrestlers (supervised by Yokozuna Asahifuji), chicken hot pot dinner and mochi pounding, ~1.5–2 hrs, ~¥16,000 per person. 3 min walk from JR Ryogoku. Not everyone gets in the ring — volunteers are selected.`,url:null},
     {id:'mount-takao',person:'conner',city:'tokyo',category:'nature',type:'Day Hike',name:'Mount Takao',address:'Hachioji, Tokyo',status:'researching',priority:'pending',estimatedCost:2000,estimatedDuration:'Half day',bookingRequired:false,dayAssigned:'flex',groupActivity:true,description:`A 599m mountain less than an hour from central Tokyo by train, popular for an easy day hike with multiple trail options ranging from a paved path to a more rugged route. A cable car and chairlift offer a no-effort version partway up. On a clear January day, the summit has views toward Mount Fuji. Includes a small temple complex (Yakuoin) partway up the mountain.`,mapsQuery:'Mount Takao Hachioji Tokyo',notes:`~50 min on the Keio Line — a low-effort substitute if Fuji falls through.`,url:null},
 
     {id:'disneysea-port-drinking',person:'patrick',city:'tokyo',category:'themepark',type:'Theme Park',name:'Tokyo DisneySea — A Drink at Every Port',address:'1-13 Maihama, Urayasu, Chiba',status:'researching',priority:'pending',estimatedCost:8000,estimatedDuration:'Full day',bookingRequired:true,dayAssigned:'flex',groupActivity:true,description:`Tokyo DisneySea is the only Disney park in the world that serves alcohol, and the bit is simple: one themed drink at each of the park's 8 ports — Mediterranean Harbor, American Waterfront, Port Discovery, Lost River Delta, Arabian Coast, Mermaid Lagoon, Mysterious Island, and Fantasy Springs. Seasonal cocktails rotate constantly and the lounges (Teddy Roosevelt Lounge, Barnacle Bill's) are built for exactly this. The park itself is widely considered Tokyo Disney Resort's best — immersive theming, Tower of Terror, Journey to the Center of the Earth, Indiana Jones Adventure, Soaring: Fantastic Flight.`,mapsQuery:'Tokyo DisneySea Urayasu',notes:`Tickets in the Tokyo Disney Resort app, ¥7,900–10,900. JR Keiyo Line to Maihama, ~30 min. Pace yourselves.`,url:'https://www.tokyodisneyresort.jp/en/tds/'},
@@ -4993,16 +4993,16 @@ if (typeof window !== 'undefined') window.TRIP_DATA = TRIP_DATA;
     { at:'2026-12-24T01:00:00Z', title:'Shinkansen — Day 16 (Shin-Osaka → Shinagawa)', who:'All 6 · Patrick books', et:'~Wed Dec 23, evening ET', jst:'~Dec 24 Japan (≈1 month ahead — check SmartEX)', note:'~11:00 AM Nozomi. Luggage again, so oversized-baggage seats.' },
   ];
   const ANYTIME = [
-    ['⭐ Snoopy Museum Tokyo', 'Day 5, 10 AM entry for 6 · ¥1,800 · online until 8 PM the day before'],
+
     ['Tokyo Mystery Circus', 'Day 3, ~2 PM · two 3-player teams in a Nine Rooms game (same slot)'],
     ['Butagumi (Conner)', 'Day 4 dinner · expect 2 tables'],
     ['Karaoke Kan Shibuya', 'Day 5, 8 PM room for 6'],
     ['Kawaguchiko highway bus', 'Day 7, ~7:30 AM · 6 seats'],
-    ['⭐ Sumo dinner show', 'Day 6, ~7 PM for all 6 · pick Dosukoi Tanaka (Ryogoku) or Asakusa Sumo Club'],
-    ['Samurai & Ninja Museum', 'Day 10, ~4:15 PM slot for 6'],
+    ['⭐ Sumoland Tokyo Ryogoku', 'Day 6, 6:00 PM for all 6 · ~¥16,000 incl. dinner'],
+
   ];
   const WATCH = [
-    ['Eorzea Cafe Akihabara — Jan 14 slots', 'Not released on Dec 10. Keep checking the Pasela site (Japanese only) — Patrick & Jake, max 4 per table.'],
+
     ['Nijigen no Mori winter-maintenance notice', 'Expected ~December. Buy the Day 14 package only once Jan 22 is confirmed open.'],
 
     ['Kurama Onsen open on Jan 17?', 'Irregular closures — check or call a few weeks out.'],
@@ -5287,8 +5287,8 @@ if (typeof window !== 'undefined') window.TRIP_DATA = TRIP_DATA;
   //   accommodation  — booked, $4,845 ÷ 6 = $807.50 each
   //   transport      — 2× Shinkansen (~¥28,000), airport legs, metro/JR ~¥600/day, taxi shares, Yamato forwarding to Osaka,
   //                    Kawaguchiko bus, GSO parking + gas split 6 ways (~$75) → $450
-  //   activities     — tickets all 6 share ≈ $275 (incl. the Day 6 sumo dinner show, ~$60 over the dinner it replaces) (teamLab $30 and Skytree $25 at actual paid prices) + each person's own
-  //                    (FF40th paid: $80 Patrick & Jake with limited-item tickets, $25 Boros & Silva; Eorzea…). No sumo, Ghibli or Kirby.
+  //   activities     — tickets all 6 share ≈ $300 (incl. Sumoland, ~$85 over the dinner it replaces) (teamLab $30 and Skytree $25 at actual paid prices) + each person's own
+  //                    (FF40th paid: $80 Patrick & Jake with limited-item tickets, $25 Boros & Silva; Eorzea ¥1,000 + food). No sumo, Ghibli or Kirby.
   //   food           — ~¥6,000/day (~$620–700), more for Jake and Conner
   //   nightlife      — scaled to each person's role on the trip
   //   misc           — eSIM, Kyoto accommodation tax, coin lockers, laundry (~$75)
@@ -5715,16 +5715,16 @@ if (typeof window !== 'undefined') window.TRIP_DATA = TRIP_DATA;
     const bookings = [
       { name:'FF 40th Anniversary Exhibition', who:'✅ Booked (Patrick, Jake, Silva, Boros)', price:'$80 Patrick & Jake (limited-item) · $25 Boros & Silva', usd:0, note:'Day 6 · 9:30 AM, Hyokeikan', urgent:false },
       { name:'Shinkansen ×2', who:'SmartEX', price:'~¥14,000/leg', usd:187, note:'Day 8 Shinagawa → Kyoto · Day 16 Shin-Osaka → Shinagawa', urgent:false },
-      { name:'Sumo dinner show', who:'All 6 — venue TBD', price:'~¥9,500–16,000/person incl. dinner', usd:80, note:'Day 6 · ~7 PM · Dosukoi Tanaka (Ryogoku) or Asakusa Sumo Club', urgent:true },
-      { name:'Snoopy Museum Tokyo', who:'All 6', price:'¥1,800/person', usd:12, note:'Day 5 · 10 AM entry · buy online', urgent:true },
-      { name:'Eorzea Cafe Akihabara', who:'Patrick & Jake', price:'~¥2,000/person', usd:13, note:'Day 6 · Jan 14 slots not released yet — keep checking · max 4/table', urgent:true },
+      { name:'Sumoland Tokyo Ryogoku', who:'All 6', price:'~¥16,000/person incl. dinner', usd:107, note:'Day 6 · 6:00 PM', urgent:true },
+      { name:'Snoopy Museum Tokyo', who:'✅ Booked (all 6)', price:'¥1,800/person', usd:0, note:'Day 5 · 10:00 AM entry', urgent:false },
+      { name:'Eorzea Cafe Akihabara', who:'✅ Booked (Patrick & Jake)', price:'¥1,000/person reservation (incl. drink) + food', usd:0, note:'Day 6 · 1:00 PM', urgent:false },
 
-      { name:'Tokyo Mystery Circus', who:'Patrick', price:'~¥4,000/person', usd:27, note:'Day 3 · ~2 PM · two 3-player teams, Nine Rooms (Witch\u2019s House or Runaway Train)', urgent:false },
+      { name:'Tokyo Mystery Circus', who:'Patrick', price:'~¥4,000/person', usd:27, note:'Day 3 · ~2 PM · Jake/Boros/Steve vs Patrick/Conner/Silva, Nine Rooms', urgent:false },
       { name:'teamLab Borderless', who:'✅ Booked (all 6)', price:'$30/person paid', usd:0, note:'Day 4 · 4:00 PM entry, Azabudai Hills', urgent:false },
       { name:'Tokyo Skytree', who:'✅ Booked (all 6) via Klook', price:'$25/person paid', usd:0, note:'Day 2 · 4:30 PM entry (sunset)', urgent:false },
       { name:'Karaoke Kan Shibuya', who:'Patrick', price:'~¥2,000/person', usd:13, note:'Day 5 · 8 PM room', urgent:false },
       { name:'Kawaguchiko highway bus', who:'All 6', price:'~¥2,200 each way', usd:30, note:'Day 7 · Busta Shinjuku ~7:30 AM', urgent:false },
-      { name:'Samurai & Ninja Museum', who:'Patrick', price:'~¥2,000/person', usd:13, note:'Day 10 · ~4:15 PM timed slot for 6', urgent:false },
+      { name:'Samurai & Ninja Museum', who:'✅ Booked (all 6)', price:'from ¥2,970/person', usd:0, note:'Day 10 · 4:30 PM', urgent:false },
       { name:'Nijigen no Mori bus + park package', who:'All 6', price:'TBD', usd:0, note:'Day 14 · wait for the 2027 winter-maintenance notice', urgent:false },
     ];
 
@@ -5756,7 +5756,7 @@ if (typeof window !== 'undefined') window.TRIP_DATA = TRIP_DATA;
         <div class="booking-cost-row"><div><div class="booking-cost-name">Already paid — $2,257.50</div><div class="booking-cost-meta">Flights $1,450 + Airbnbs $807.50 per person.</div></div></div>
         <div class="booking-cost-row"><div><div class="booking-cost-name">Transport ~$450</div><div class="booking-cost-meta">Two Shinkansen legs are about half of it. Includes the Fuji bus and ~$75 each for GSO parking + gas.</div></div></div>
         <div class="booking-cost-row"><div><div class="booking-cost-name">Food ~$625–900</div><div class="booking-cost-meta">~¥6,000/day: konbini breakfast, ¥1,500 lunch, ¥3,000 dinner, coffee & snacks. Higher for Jake and Conner.</div></div></div>
-        <div class="booking-cost-row"><div><div class="booking-cost-name">Activities $305–455</div><div class="booking-cost-meta">~$210 of tickets everyone shares (Skytree, Mystery Circus, teamLab, Snoopy Museum, the sumo dinner show, Nijigen no Mori, museums, temples), plus each person's own picks. Patrick and Jake are higher because of the $80 limited-item FF tickets.</div></div></div>
+        <div class="booking-cost-row"><div><div class="booking-cost-name">Activities $330–480</div><div class="booking-cost-meta">~$210 of tickets everyone shares (Skytree, Mystery Circus, teamLab, Snoopy Museum, Sumoland, Nijigen no Mori, museums, temples), plus each person's own picks. Patrick and Jake are higher because of the $80 limited-item FF tickets.</div></div></div>
         <div class="booking-cost-row"><div><div class="booking-cost-name">Nightlife $200–700</div><div class="booking-cost-meta">Scaled to how much each person plans to go out. The easiest number to move.</div></div></div>
         <div class="booking-cost-row"><div><div class="booking-cost-name">Not included: shopping</div><div class="booking-cost-meta">Souvenirs, vinyl, figures and gifts are left at $0 — open your card and drag the shopping slider to add your own.</div></div></div>
         <div class="booking-cost-row"><div><div class="booking-cost-name">Tax-free shopping</div><div class="booking-cost-meta">Japan's new system (Nov 2026) charges the 10% tax upfront and refunds it at the airport — have that cash available while shopping.</div></div></div>
@@ -5934,9 +5934,9 @@ const LOGISTICS = {
       { task:'Collect passport details for bookings',      responsible:'Patrick', notes:'5 of 6 collected — Steve still outstanding.' },
       { task:'❌ Ghibli Museum — sold out',                  responsible:'Patrick', notes:'No tickets on Dec 10. Day 5 is now the Snoopy Museum.' },
       { task:'❌ Kirby Cafe — no reservation',               responsible:'Patrick', notes:'Day 2 3:15–5:45 is Solamachi free time (Sumida Aquarium is an option).' },
-      { task:'Book Eorzea Cafe Akihabara',                   responsible:'Patrick', notes:'Day 6 (Jan 14) midday, Patrick & Jake. Jan 14 slots were not released on Dec 10 — keep checking the Pasela site.' },
-      { task:'Book Snoopy Museum (all 6)',                   responsible:'Patrick', notes:'Day 5 (Jan 13), 10:00 AM entry. ¥1,800 advance online, sold until 8 PM the day before.' },
-      { task:'❌ Sumo tournament — no tickets',              responsible:'All',     notes:'The international lottery closed two months before. Day 6 afternoon is Akihabara, then a sumo dinner show in the evening.' },
+      { task:'✅ Eorzea Cafe booked',                        responsible:'Patrick', notes:'Day 6 (Jan 14), 1:00 PM, Patrick & Jake. ¥1,000 per person reservation charge incl. a drink.' },
+      { task:'✅ Snoopy Museum booked',                      responsible:'Patrick', notes:'Day 5 (Jan 13), 10:00 AM entry for all 6.' },
+      { task:'❌ Sumo tournament — no tickets',              responsible:'All',     notes:'The international lottery closed two months before. Day 6 afternoon is Akihabara, then Sumoland Tokyo Ryogoku at 6 PM.' },
       { task:'Register SmartEX app (Shinkansen)',            responsible:'All',     notes:'Foreign credit card required. Do it now so booking day is painless.' }
     ]},
     { phase:4, label:'Timed Entries & Reservations', window:'Nov–Dec 2026',    priority:'high',     tasks:[
@@ -5946,12 +5946,12 @@ const LOGISTICS = {
       { task:'✅ teamLab Borderless booked',                 responsible:'Patrick', notes:'Day 4 (Jan 12), 4:00 PM entry for all 6.' },
       { task:'Reserve Butagumi',                             responsible:'Conner',  notes:'Day 4 dinner, Nishi-Azabu. Expect 2 tables for 6.' },
       { task:'Reserve Karaoke Kan Shibuya',                  responsible:'Patrick', notes:'Day 5 (Jan 13), 8:00 PM room for 6.' },
-      { task:'Book Tokyo Mystery Circus',                    responsible:'Patrick', notes:'Day 3 (Jan 11), ~2:00 PM. Two 3-player team tickets in the same slot for a Nine Rooms game. If the slot will not take two teams, use back-to-back slots or one team per game.' },
-      { task:'Book the sumo dinner show (all 6)',             responsible:'Patrick', notes:'Day 6 (Jan 14), ~7 PM. Choose Yokozuna Tonkatsu Dosukoi Tanaka (Ryogoku) or Asakusa Sumo Club.' },
+      { task:'Book Tokyo Mystery Circus',                    responsible:'Patrick', notes:'Day 3 (Jan 11), ~2:00 PM. Two 3-player team tickets in the same slot for a Nine Rooms game — Team 1 Jake, Boros, Steve; Team 2 Patrick, Conner, Silva.' },
+      { task:'Book Sumoland Tokyo Ryogoku (all 6)',          responsible:'Patrick', notes:'Day 6 (Jan 14), 6:00 PM. Sumo show + chicken hot pot + mochi pounding, ~¥16,000 each.' },
       { task:'Kawaguchiko highway bus (6 seats)',          responsible:'Patrick', notes:'Day 7 (Jan 15), Busta Shinjuku ~7:30 AM — all 6. Decide by forecast the night before; Yokohama is the backup.' },
       { task:'❌ PokéPark Kanto — no tickets',               responsible:'Silva',   notes:'Silva joins the Fuji trip on Day 7.' },
       { task:'One Piece Base Shop — same-day tickets',      responsible:'Silva', notes:'Lottery not won. Line up before the 11 AM opening on Day 3 (Jan 11); backup Day 4 at 11 AM. Have the ONE PIECE BASE app and BASE CREW account ready.' },
-      { task:'Book Samurai & Ninja Museum',                  responsible:'Patrick', notes:'Day 10 (Jan 18), ~4:15 PM timed slot for 6 (after Nishiki).' },
+      { task:'✅ Samurai & Ninja Museum booked',              responsible:'Patrick', notes:'Day 10 (Jan 18), 4:30 PM for all 6.' },
       { task:'Nijigen no Mori bus + park package (6)',       responsible:'Patrick', notes:'Day 14 (Jan 22) — all 6. Winter maintenance ran Jan 14–20 in 2025; wait for the 2027 notice (~Dec) before buying. If closed, the whole group does Kobe.' },
       { task:'Buy your own eSIM',                            responsible:'Each person', notes:'Everyone gets their own (e.g. Airalo or Holafly). Install before leaving Charlotte, activate on landing.' }
     ]},
@@ -5975,9 +5975,9 @@ const LOGISTICS = {
     { date:'2026-11-01', day:'1',  month:'Nov',  label:'❌ Nintendo Museum — Not Selected', urgency:'medium', alarm:false, responsible:'Patrick', description:'Not selected for Jan 17. Day 9 now goes to Fushimi Inari, Kurama-dera and Kurama Onsen.' },
     { date:'2026-11-15', day:'15', month:'Nov',  label:'Visit Japan Web Registration',   urgency:'high',     alarm:false, responsible:'All',     description:'Register on the Visit Japan Web portal (vjw-lp.digital.go.jp) to pre-register for immigration and customs. Completes the arrival card and customs declaration digitally — speeds up entry at HND considerably. All 6 members must register individually.' },
     { date:'2026-12-01', day:'1',  month:'Dec',  label:'Final Confirmations',             urgency:'medium',   alarm:false, responsible:'All',     description:'Cross-check all bookings. Confirm everyone has their own eSIM and offline maps are downloaded. Snoopy Museum tickets go on sale today — hold off unless Ghibli fails on Dec 10.' },
-    { date:'2026-12-05', day:'5',  month:'Dec',  label:'❌ Sumo — No Tickets',            urgency:'medium',   alarm:false, responsible:'All',     description:'No Hatsu Basho tickets — the international lottery closed two months earlier. Day 6 stays in Akihabara, with a sumo dinner show in the evening.' },
+    { date:'2026-12-05', day:'5',  month:'Dec',  label:'❌ Sumo — No Tickets',            urgency:'medium',   alarm:false, responsible:'All',     description:'No Hatsu Basho tickets — the international lottery closed two months earlier. Day 6 stays in Akihabara, with Sumoland Tokyo Ryogoku at 6 PM.' },
     { date:'2026-12-10', day:'10', month:'Dec',  label:'❌ Ghibli — Sold Out',             urgency:'medium',   alarm:false, responsible:'Patrick', description:'No Ghibli tickets. Day 5 is now the Snoopy Museum (10 AM, all 6).' },
-    { date:'2026-12-10', day:'10', month:'Dec',  label:'❌ Kirby Cafe · Eorzea Pending',   urgency:'medium',   alarm:false, responsible:'Patrick', description:'No Kirby reservation — Day 2 is Solamachi free time. Eorzea Jan 14 slots were not released yet; keep checking.' },
+    { date:'2026-12-10', day:'10', month:'Dec',  label:'❌ Kirby Cafe — No Reservation',   urgency:'medium',   alarm:false, responsible:'Patrick', description:'No Kirby reservation — Day 2 is Solamachi free time. (Eorzea was booked later: Day 6, 1:00 PM.)' },
     { date:'2026-12-16', day:'16', month:'Dec',  label:'Shinkansen Seats Open — Day 8',   urgency:'high',     alarm:false, responsible:'Patrick', description:'About one month before Jan 16. Book the ~9:00 AM Nozomi Shinagawa → Kyoto for 6 in SmartEX.' },
     { date:'2026-12-24', day:'24', month:'Dec',  label:'Shinkansen Seats Open — Day 16',  urgency:'high',     alarm:false, responsible:'Patrick', description:'About one month before Jan 24. Book the ~11:00 AM Nozomi Shin-Osaka → Shinagawa for 6.' },
     { date:'2027-01-08', day:'8',  month:'Jan',  label:'Depart — GSO, 5:45am',               urgency:'high',     alarm:false, responsible:'All',     description:'Leave Charlotte ~1:45 AM for Greensboro (GSO). UA4618 GSO→EWR 5:45 AM, then UA131 EWR→HND, arriving Tokyo Jan 9 at 2:20 PM local time.' },
@@ -6857,7 +6857,7 @@ const LOGISTICS = {
     'shinjuku-gyoen':             [35.6852, 139.7100],
     'round1-tokyo':               [35.7296, 139.7155],
     'sumo-wrestling-tokyo':       [35.6967, 139.7937],
-    'sumo-dinner-show':           [35.6919, 139.8036],
+    'sumo-dinner-show':           [35.6933, 139.7978],
     'mount-takao':                [35.6250, 139.2430],
     'toei-animation-gallery':     [35.7595, 139.6175],
     // AI SUGGESTED — OSAKA
